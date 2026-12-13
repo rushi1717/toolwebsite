@@ -247,4 +247,76 @@ export const CATEGORY_SEO: Record<string, { seoTitle: string; metaDesc: string; 
       "Remove corner badges, stamps and watermarks from PDFs and images in your browser. Nothing is uploaded.",
     h1: "Watermark remover tools",
   },
+  ciphers: {
+    seoTitle: "Free Cipher Tools: Caesar, Vigenere, ROT13",
+    metaDesc:
+      "Encode and decode classic ciphers such as Caesar, Vigenere, Atbash and ROT13. Free, instant, and they run in your browser.",
+    h1: "Cipher tools",
+  },
+  data: {
+    seoTitle: "Free Data Tools: JSON, CSV, YAML, XML",
+    metaDesc:
+      "Format, validate and convert JSON, CSV, YAML, XML and TOML. Free data tools that run locally in your browser.",
+    h1: "Data tools",
+  },
+  design: {
+    seoTitle: "Free CSS, Color and SVG Design Tools",
+    metaDesc:
+      "Generate CSS gradients, shadows and color palettes, and tidy SVG, with a live preview. Free design tools that run in your browser.",
+    h1: "Design tools",
+  },
+  files: {
+    seoTitle: "Free File Tools: Hash and Inspect Files",
+    metaDesc:
+      "Check file hashes and inspect files locally. Nothing is uploaded, because everything runs in your browser.",
+    h1: "File tools",
+  },
+  security: {
+    seoTitle: "Free Security Tools That Run Locally",
+    metaDesc:
+      "Hash, encrypt, redact and generate secrets without sending anything to a server. Free tools that run in your browser.",
+    h1: "Security tools",
+  },
+  business: {
+    seoTitle: "Free Business Calculators: Margin, Markup, ROI",
+    metaDesc:
+      "Work out margin, markup, discounts and pricing maths in seconds. Free business calculators that run in your browser.",
+    h1: "Business calculators",
+  },
+  social: {
+    seoTitle: "Free Social Media Tools: Limits, Captions, Hashtags",
+    metaDesc:
+      "Check character limits, format captions and hashtags, and split long posts into threads. Free, and your text stays in your browser.",
+    h1: "Social media tools",
+  },
+  seo: {
+    seoTitle: "Free SEO Tools: Meta Tags, Schema, Robots.txt",
+    metaDesc:
+      "Generate meta tags, structured data and robots.txt rules, and preview how a page may look in search. Free and runs in your browser.",
+    h1: "SEO tools",
+  },
+  cooking: {
+    seoTitle: "Free Cooking Tools: Recipe Scaler, Conversions",
+    metaDesc:
+      "Scale recipes and convert cups, grams, ounces and oven temperatures. Free kitchen tools that run in your browser.",
+    h1: "Cooking and kitchen tools",
+  },
+  study: {
+    seoTitle: "Free Study Tools: GPA and Grade Calculators",
+    metaDesc:
+      "Calculate GPA, weighted grades and the score you need on your next exam. Free study tools that run in your browser.",
+    h1: "Study tools",
+  },
+  gaming: {
+    seoTitle: "Free Gaming Tools: Dice Roller, Loot, Tables",
+    metaDesc:
+      "Roll dice, generate loot and names, and run tabletop game helpers. Free gaming tools that run in your browser.",
+    h1: "Gaming tools",
+  },
+  career: {
+    seoTitle: "Free Career Tools: Resume and Cover Letter Check",
+    metaDesc:
+      "Audit your resume and cover letter for length, keywords and weak phrases. Free, and what you paste stays in your browser.",
+    h1: "Career tools",
+  },
 };

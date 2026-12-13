@@ -28,6 +28,7 @@ import { PDFWM_TOOLS } from "./tools.pdfwm";
 import { GEMINI_TOOLS } from "./tools.gemini";
 import { PDFEDIT_TOOLS } from "./tools.pdfedit";
 import { SEO_OVERRIDES } from "./seo";
+import { withAutoSeo } from "./seo-auto";
 
 export type CategoryId =
   | "text"
@@ -187,6 +188,8 @@ export const CATEGORIES: {
 
 export interface ToolContent {
   intro: string;
+  /** Short numbered "How to use" steps. */
+  steps?: string[];
   formula?: string;
   example?: string | { input: string; output: string; note?: string };
   useCases?: string[];
@@ -548,7 +551,7 @@ const POPULAR = new Set([
 export const TOOLS: Tool[] = ALL.map((x) => {
   const withTag = POPULAR.has(x.slug) ? { ...x, tag: "Popular" as const } : x;
   const seo = SEO_OVERRIDES[x.slug];
-  return seo ? { ...withTag, ...seo } : withTag;
+  return withAutoSeo(seo ? { ...withTag, ...seo } : withTag);
 });
 
 // Build-time SEO guards: a typo in seo.ts should fail loudly, not silently do nothing.

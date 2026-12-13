@@ -21,6 +21,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: tool.seoTitle ?? `${tool.name}: Free Online Tool`,
     description: tool.metaDesc ?? tool.desc,
     alternates: { canonical: `/${tool.slug}` },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      url: `/${tool.slug}`,
+      title: tool.seoTitle ?? `${tool.name}: Free Online Tool`,
+      description: tool.metaDesc ?? tool.desc,
+    },
+    twitter: {
+      card: "summary",
+      title: tool.seoTitle ?? `${tool.name}: Free Online Tool`,
+      description: tool.metaDesc ?? tool.desc,
+    },
   };
 }
 
@@ -45,11 +57,29 @@ export default async function ToolPage({ params }: Props) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@type": "Organization", name: SITE_NAME },
   };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "All tools", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: category.name,
+        item: `${SITE_URL}/category/${category.id}`,
+      },
+      { "@type": "ListItem", position: 3, name: tool.name, item: `${SITE_URL}/${tool.slug}` },
+    ],
+  };
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/">All tools</Link>
@@ -67,6 +97,16 @@ export default async function ToolPage({ params }: Props) {
         <section className="tool-copy" aria-label={`About ${tool.name}`}>
           <h2>About this tool</h2>
           <p>{tool.content.intro}</p>
+          {tool.content.steps && tool.content.steps.length > 0 && (
+            <>
+              <h2>How to use it</h2>
+              <ol>
+                {tool.content.steps.map((st) => (
+                  <li key={st}>{st}</li>
+                ))}
+              </ol>
+            </>
+          )}
           {tool.content.formula && (
             <p>
               <code>{tool.content.formula}</code>
