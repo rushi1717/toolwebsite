@@ -1,0 +1,47 @@
+import type { Tool } from "./tools";
+import type { TextFamilyConfig } from "@/components/tools/families/TextTransform";
+
+const tt = (slug: string, name: string, icon: string, desc: string, keywords: string[], config: TextFamilyConfig): Tool => ({
+  slug, name, category: "text", icon, desc, keywords, family: { type: "text", config },
+});
+
+export const TEXT_TOOLS: Tool[] = [
+  tt("uppercase-converter", "Uppercase Converter", "AA", "Turn any text into capital letters.", ["uppercase", "caps"], { ops: ["upper"] }),
+  tt("lowercase-converter", "Lowercase Converter", "aa", "Turn any text into small letters.", ["lowercase"], { ops: ["lower"] }),
+  tt("title-case-converter", "Title Case Converter", "Tc", "Capitalise the first letter of every word.", ["title case", "headline"], { ops: ["title"] }),
+  tt("sentence-case-converter", "Sentence Case Converter", "Sc", "Capitalise only the start of each sentence.", ["sentence case"], { ops: ["sentence"] }),
+  tt("alternating-case", "Alternating Case", "aA", "Flip every other letter between upper and lower case.", ["alternating", "spongebob"], { ops: ["alternate"] }),
+  tt("inverse-case", "Inverse Case", "iC", "Swap the case of every letter.", ["swap case"], { ops: ["inverse"] }),
+  tt("reverse-text", "Reverse Text", "Rv", "Write text backwards, character by character.", ["reverse", "backwards"], { ops: ["reverse"] }),
+  tt("reverse-word-order", "Reverse Word Order", "Wo", "Flip the order of the words in a sentence.", ["reverse words"], { ops: ["reverseWords"] }),
+  tt("sort-lines-az", "Sort Lines A to Z", "Az", "Sort a list alphabetically.", ["sort", "alphabetical"], { ops: ["sortLines"] }),
+  tt("sort-lines-za", "Sort Lines Z to A", "Za", "Sort a list in reverse alphabetical order.", ["descending"], { ops: ["sortLinesDesc"] }),
+  tt("sort-characters", "Sort Characters", "Sc", "Sort every character in the text.", ["sort characters"], { ops: ["sortChars"] }),
+  tt("remove-duplicate-words", "Remove Duplicate Words", "xw", "Delete repeated words from the text.", ["dedupe words"], { ops: ["dedupeWords"] }),
+  tt("reverse-line-order", "Reverse Line Order", "Rl", "Put the last line first.", ["reverse lines"], { ops: ["reverseLineOrder"] }),
+  tt("shuffle-lines", "Shuffle Lines", "Sh", "Randomise the order of a list.", ["shuffle"], { ops: ["shuffleLines"] }),
+  tt("trim-lines", "Trim Lines", "Tr", "Remove spaces from the start and end of every line.", ["trim", "whitespace"], { ops: ["trimLines"] }),
+  tt("remove-blank-lines", "Remove Blank Lines", "Bl", "Delete empty lines from a list.", ["blank lines"], { ops: ["stripBlankLines"] }),
+  tt("collapse-spaces", "Collapse Spaces", "Cs", "Turn runs of spaces into a single space.", ["whitespace"], { ops: ["collapseSpaces"] }),
+  tt("remove-all-spaces", "Remove All Spaces", "Ns", "Delete every space and tab.", ["remove spaces"], { ops: ["stripSpaces"] }),
+  tt("strip-punctuation", "Strip Punctuation", "Pu", "Remove punctuation marks from the text.", ["punctuation"], { ops: ["stripPunctuation"] }),
+  tt("strip-digits", "Strip Digits", "Dg", "Remove every number from the text.", ["digits"], { ops: ["stripNumbers"] }),
+  tt("strip-accents", "Strip Accents", "Ac", "Replace accented letters with plain ones.", ["accents", "diacritics"], { ops: ["stripDiacritics"] }),
+  tt("strip-html-tags", "Strip HTML Tags", "Ht", "Keep the words and drop the markup.", ["html", "tags"], { ops: ["stripHtml"] }),
+  tt("text-wrapping", "Text Wrapper", "Wr", "Wrap text to a column width, or unwrap paragraphs.", ["wrap", "columns"], { ops: ["wrap", "unwrap"], width: 80 }),
+  tt("add-prefix", "Add Prefix to Lines", "Px", "Put the same text at the start of every line.", ["prefix"], { ops: ["prefix"], prefix: "- " }),
+  tt("add-suffix", "Add Suffix to Lines", "Sx", "Put the same text at the end of every line.", ["suffix"], { ops: ["suffix"], suffix: "," }),
+  tt("join-lines", "Join Lines", "Jl", "Merge every line into one, with a separator you choose.", ["join"], { ops: ["joinLines"] }),
+  tt("number-lines", "Number the Lines", "Nl", "Add a running number to each line.", ["numbering"], { ops: ["numberLines"] }),
+  tt("bullet-list", "Bullet List Maker", "Bu", "Put a bullet in front of every line.", ["bullets"], { ops: ["bulletize"] }),
+  tt("quote-lines", "Quote Lines", "Ql", "Add a Markdown quote marker to every line.", ["quote", "markdown"], { ops: ["quoteLines"] }),
+  tt("indent-lines", "Indent Lines", "In", "Indent every line by two spaces.", ["indent"], { ops: ["indent"] }),
+  tt("truncate-text", "Truncate Text", "Tt", "Cut the text to a set length with an ellipsis.", ["truncate", "shorten"], { ops: ["truncate"], width: 160 }),
+  tt("tabs-to-spaces", "Tabs to Spaces", "Ts", "Replace tab characters with spaces.", ["tabs"], { ops: ["tabsToSpaces"] }),
+  tt("escape-html", "Escape HTML", "Eh", "Make text safe to paste into HTML.", ["escape", "entities"], { ops: ["escapeHtml"] }),
+  tt("unescape-html", "Unescape HTML", "Uh", "Turn HTML entities back into characters.", ["unescape"], { ops: ["unescapeHtml"] }),
+  tt("lines-to-csv", "Lines to CSV Row", "Lc", "Join lines with a separator, quoting as needed.", ["csv", "delimiter"], { ops: ["linesToCsv"], sep: "," }),
+  tt("csv-row-to-lines", "CSV Row to Lines", "Cl", "Split a CSV row back into separate lines.", ["csv", "split"], { ops: ["csvToLines"], sep: "," }),
+  tt("pad-with-zeros", "Pad With Zeros", "Pz", "Left-pad numbers to a fixed width.", ["padding", "zeros"], { ops: ["padStart"], width: 4 }),
+  tt("repeat-text", "Repeat Text", "Rp", "Repeat the text a chosen number of times.", ["repeat"], { ops: ["repeat"], width: 3 }),
+];

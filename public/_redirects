@@ -1,0 +1,13 @@
+# Removed duplicate tools -> the page that keeps that keyword. 301 = permanent.
+/json-pretty /json-formatter 301
+/json-pretty-printer /json-formatter 301
+/yaml-validate /yaml-validator 301
+/regex-test /regex-tester 301
+/jwt-decode /jwt-decoder 301
+/uuid-v4 /uuid-generator 301
+/uuid-v4-generator /uuid-generator 301
+/nanoid /nano-id-generator 301
+/image-to-pdf /images-to-pdf 301
+/merge-pdf-portal /merge-pdf 301
+/image-compress /image-compressor 301
+/image-resize /image-resizer 301
