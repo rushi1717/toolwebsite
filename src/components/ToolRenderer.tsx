@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { getTool } from "@/lib/tools";
 import { FAMILY_COMPONENTS } from "./families";
-
+import { ImageResizer } from "@/components/tools/ImageResizer";
 const Loading = () => <p className="muted">Loading tool...</p>;
 
 const TOOL_COMPONENTS: Record<string, ComponentType> = {
@@ -35,7 +35,7 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "csv-json-converter": dynamic(() => import("./tools/convert").then((m) => m.CsvJsonConverter), { loading: Loading }),
   "password-generator": dynamic(() => import("./tools/generate").then((m) => m.PasswordGenerator), { loading: Loading }),
   "qr-code-generator": dynamic(() => import("./tools/generate").then((m) => m.QrCodeGenerator), { loading: Loading }),
-  "image-resizer": dynamic(() => import("./tools/image").then((m) => m.ImageResizer), { loading: Loading }),
+  "image-resizer": ImageResizer,
   "image-compressor": dynamic(() => import("./tools/image").then((m) => m.ImageCompressor), { loading: Loading }),
   "image-converter": dynamic(() => import("./tools/image").then((m) => m.ImageConverter), { loading: Loading }),
   "merge-pdf": dynamic(() => import("./tools/pdf").then((m) => m.MergePdf), { loading: Loading }),
